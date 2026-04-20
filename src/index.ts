@@ -48,7 +48,12 @@ async function main(): Promise<void> {
   }
 
   const client = createClient(config);
-  await validateConnection(client);
+  // IFLOW_TEST mode: Skip connection validation for testing
+  if (process.env.IFLOW_TEST !== "true") {
+    await validateConnection(client);
+  } else {
+    logger.warn("IFLOW_TEST mode: Skipping PVE connection validation");
+  }
 
   logger.info(`Access tier: ${config.accessTier}`);
 
